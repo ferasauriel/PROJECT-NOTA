@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HelpDesk · Central de chamados</title>
+<style>
+:root{--bg:#fff;--soft:#f3f8fd;--card:#fff;--tx:#1b2a3b;--mut:#5d6b7c;--bd:#e1e8f0;--red:#e42527;--blue:#226db4;--green:#089949;--yel:#f9b21d;--sky1:#bfe0fa;--sky2:#eaf5fd;--inp:#f7fafd;--sh:0 6px 24px #1b2a3b14}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1620;--soft:#131d2a;--card:#182231;--tx:#e8eef6;--mut:#9aa8bb;--bd:#27344a;--sky1:#17314d;--sky2:#122238;--inp:#101a27;--sh:0 6px 24px #0006}}
+:root[data-theme="dark"]{--bg:#0f1620;--soft:#131d2a;--card:#182231;--tx:#e8eef6;--mut:#9aa8bb;--bd:#27344a;--sky1:#17314d;--sky2:#122238;--inp:#101a27;--sh:0 6px 24px #0006}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+h1,h2,h3{margin:0;line-height:1.15}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:14px max(20px,5vw);background:var(--bg);border-bottom:1px solid var(--bd)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px}
+.dots{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:24px;height:24px}
+.dots i{border-radius:4px}.dots i:nth-child(1){background:var(--red)}.dots i:nth-child(2){background:var(--green)}.dots i:nth-child(3){background:var(--blue)}.dots i:nth-child(4){background:var(--yel)}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.btn{cursor:pointer;border:2px solid var(--red);background:var(--red);color:#fff;border-radius:6px;padding:10px 20px;font:700 13px/1 inherit;font-family:inherit;letter-spacing:.6px;text-transform:uppercase}
+.btn.o{background:transparent;color:var(--tx);border-color:var(--bd)}
+.btn.s{padding:7px 12px;font-size:12px}
+.tag{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;background:var(--mut);white-space:nowrap}
+.tag.emp{background:var(--blue)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 75%,var(--bg));padding:56px max(20px,5vw) 120px}
+.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;max-width:1100px;margin:auto;position:relative;z-index:2}
+.hero h1{font-size:clamp(30px,4.6vw,50px);font-weight:800}
+.hero p{font-size:18px;color:var(--mut);max-width:520px;margin:16px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.mtn{position:absolute;left:0;right:0;bottom:36px;width:100%;height:150px;z-index:1}
+.grass{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#5cc26b,#2f9e4f);border-radius:50% 50% 0 0/100% 100% 0 0;z-index:1}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px;box-shadow:var(--sh)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;border:0;border-bottom:3px solid var(--bd);background:none;color:var(--mut);padding:8px;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.tabs button.on{color:var(--tx);border-color:var(--red)}
+label{display:block;font-size:13px;color:var(--mut);margin:11px 0 4px;font-weight:600}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:-1px}
+input[readonly]{opacity:.65}textarea{min-height:92px;resize:vertical}
+.erro{background:#fde8ea;color:#a1121d;padding:8px 11px;border-radius:8px;margin-top:12px;font-size:14px}
+.hint{font-size:12px;color:var(--mut);margin:12px 0 0}
+.full{width:100%;margin-top:16px}
+.sec{max-width:1100px;margin:0 auto;padding:56px max(20px,5vw)}
+.sec h2{font-size:clamp(24px,3.4vw,34px);text-align:center;margin-bottom:30px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.feat .card h3{margin:12px 0 6px;font-size:19px}.feat .card p{margin:0;color:var(--mut)}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--soft)}
+nav.sub{display:flex;gap:6px;padding:0 max(20px,5vw);background:var(--soft);border-bottom:1px solid var(--bd)}
+nav.sub button{border:0;background:none;color:var(--mut);font:700 14px inherit;font-family:inherit;padding:14px 16px;border-bottom:3px solid transparent;cursor:pointer}
+nav.sub button.on{color:var(--tx);border-color:var(--red)}
+main{max-width:1150px;margin:0 auto;padding:26px max(16px,4vw) 50px}
+main h2{font-size:26px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-top:5px solid var(--c);border-radius:12px;padding:12px 16px;box-shadow:var(--sh)}
+.kpi b{font-size:30px;display:block;line-height:1.1}.kpi span{color:var(--mut);font-size:13px}
+.p-critica{--c:var(--red)}.p-alta{--c:#f08a00}.p-media{--c:#c99700}.p-baixa{--c:var(--green)}
+.tag.p-critica,.tag.p-alta,.tag.p-media,.tag.p-baixa{background:var(--c)}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+tr.fim td{opacity:.5}.vazio{text-align:center;color:var(--mut);padding:30px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.radios{display:flex;gap:16px;flex-wrap:wrap;padding-top:4px}
+.radios label{display:flex;gap:7px;align-items:center;margin:0;color:var(--tx);font-weight:500}.radios input{width:auto}
+.drop{border:2px dashed var(--bd);border-radius:12px;padding:20px;text-align:center;color:var(--mut);cursor:pointer;background:var(--soft)}
+.drop:hover,.drop:focus,.drop.over{border-color:var(--blue);outline:0}
+.drop img,.modal img{max-width:100%;max-height:260px;border-radius:8px;margin-top:10px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.mbg{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal{background:var(--card);border-radius:14px;padding:22px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.modal p{margin:7px 0}
+@media(max-width:800px){.hero .in,.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var S={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+var PRI=["Crítica","Alta","Média","Baixa"],EQ=["Computador","Notebook","Impressora","Rede / Internet","Telefone","Servidor","Outro"];
+var users=S.get("hd_users",[]),tickets=S.get("hd_tickets",[]),sess=S.get("hd_session",null);
+var view="login",att="",tipo="Interno",det=null,err="";
+var app=document.getElementById("app");
+function save(){if(!S.set("hd_users",users)||!S.set("hd_tickets",tickets))alert("Armazenamento cheio. Use imagens menores.")}
+function T(id,emp,set,sol,eq,tp,p,d,st,min){return{id:id,empresa:emp,setor:set,solicitante:sol,equipamento:eq,tipo:tp,prioridade:p,descricao:d,anexo:"",status:st,criadoEm:new Date(Date.now()-min*6e4).toISOString()}}
+if(!users.length){
+ users.push({nome:"Técnico Demo",email:"tecnico@helpdesk.com",senha:"123456",empresa:"Suporte HelpDesk",setor:"TI",perfil:"tecnico"},{nome:"Ana Souza",email:"cliente@acme.com",senha:"123456",empresa:"Acme Ltda",setor:"Financeiro",perfil:"usuario"});
+ tickets.push(T(1,"Acme Ltda","Financeiro","Ana Souza","Computador","Interno","Alta","Sistema fiscal fecha sozinho ao emitir nota.","Em atendimento",190),T(2,"Acme Ltda","Recepção","Paulo Lima","Impressora","Externo","Média","Impressora com papel enroscado.","Aberto",90),T(3,"Norte Logística","TI","Carla Dias","Rede / Internet","Externo","Crítica","Sem internet em todo o setor.","Aberto",30));
+ save();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function cls(p){return"p-"+p.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+function me(){return users.find(function(u){return u.email===sess})||null}
+function vis(u){return u.perfil==="tecnico"?tickets:tickets.filter(function(c){return c.empresa.toLowerCase()===u.empresa.toLowerCase()})}
+function fila(l){return l.slice().sort(function(a,b){return(a.status==="Resolvido")-(b.status==="Resolvido")||PRI.indexOf(a.prioridade)-PRI.indexOf(b.prioridade)||a.criadoEm.localeCompare(b.criadoEm)})}
+function dt(i){return new Date(i).toLocaleString("pt-BR")}
+function opts(l){return l.map(function(o){return"<option>"+esc(o)+"</option>"}).join("")}
+function errBox(){return err?'<div class="erro">'+err+'</div>':""}
+var logo='<div class="logo"><span class="dots"><i></i><i></i><i></i><i></i></span>HelpDesk</div>';
+
+function vAuth(){
+ var cad=view==="cadastro",emp=users.map(function(u){return u.empresa}).filter(function(v,i,a){return a.indexOf(v)===i});
+ var f=cad?'<form id="fCad"><label>Nome completo</label><input name="nome" required><label>E-mail</label><input name="email" type="email" required><label>Senha (mín. 6 caracteres)</label><input name="senha" type="password" minlength="6" required><label>Empresa</label><input name="empresa" list="emps" placeholder="Escolha ou digite sua empresa" required><datalist id="emps">'+opts(emp)+'</datalist><label>Setor</label><input name="setor" required><label>Tipo de conta</label><select name="perfil"><option value="usuario">Cliente (abre chamados)</option><option value="tecnico">Técnico (atende a fila)</option></select>'+errBox()+'<button class="btn full">Criar conta</button></form>'
+ :'<form id="fLog"><label>E-mail</label><input name="email" type="email" required><label>Senha</label><input name="senha" type="password" required>'+errBox()+'<button class="btn full">Entrar</button><p class="hint">Demo técnico: tecnico@helpdesk.com / 123456<br>Demo cliente: cliente@acme.com / 123456</p></form>';
+ return '<header class="top">'+logo+'</header><section class="hero"><div class="in"><div><h1>Chamados de TI organizados, do print à solução</h1><p>Abra chamados com print ou foto do problema, acompanhe a fila por prioridade e saiba sempre de qual empresa é cada solicitação.</p><div class="cta"><button class="btn" data-a="v" data-v="cadastro">Criar conta grátis</button><button class="btn o" data-a="v" data-v="login">Entrar</button></div></div><div class="card"><div class="tabs"><button class="'+(cad?"":"on")+'" data-a="v" data-v="login">Entrar</button><button class="'+(cad?"on":"")+'" data-a="v" data-v="cadastro">Criar conta</button></div>'+f+'</div></div>'
+ +'<svg class="mtn" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,150 0,95 150,40 300,100 480,20 680,105 860,50 1040,110 1200,60 1200,150" fill="#8fc2e6" opacity=".55"/><polygon points="0,150 0,120 200,80 380,125 600,70 820,130 1000,90 1200,125 1200,150" fill="#6aa9d6" opacity=".6"/></svg><div class="grass"></div></section>'
+ +'<section class="sec"><h2>Tudo o que o suporte precisa em um só lugar</h2><div class="feat"><div class="card"><div class="ico">🚦</div><h3>Fila por prioridade</h3><p>Crítica, Alta, Média ou Baixa: a fila se reorganiza sozinha e mostra a posição de cada chamado.</p></div><div class="card"><div class="ico">📎</div><h3>Print ou foto anexados</h3><p>Problema interno pede print da tela; problema externo, uma foto do equipamento.</p></div><div class="card"><div class="ico">🏢</div><h3>Empresa em cada chamado</h3><p>Cada usuário se cadastra em uma empresa, e ela aparece no painel e no detalhe do chamado.</p></div></div></section>';
+}
+
+function vFila(u){
+ var l=fila(vis(u)),ab=l.filter(function(c){return c.status!=="Resolvido"}),pos=0;
+ var k=PRI.map(function(p){return'<div class="kpi '+cls(p)+'"><b>'+ab.filter(function(c){return c.prioridade===p}).length+'</b><span>'+p+'</span></div>'}).join("");
+ var r=l.map(function(c){return'<tr class="'+(c.status==="Resolvido"?"fim":"")+'"><td>'+(c.status==="Resolvido"?"—":++pos)+'</td><td>#'+c.id+'</td><td><span class="tag '+cls(c.prioridade)+'">'+c.prioridade+'</span></td><td>'+esc(c.empresa)+'</td><td>'+esc(c.setor)+'</td><td>'+esc(c.solicitante)+'</td><td>'+esc(c.equipamento)+'</td><td>'+c.tipo+'</td><td>'+c.status+'</td><td>'+dt(c.criadoEm)+'</td><td><button class="btn o s" data-a="ver" data-id="'+c.id+'">Ver</button></td></tr>'}).join("")||'<tr><td colspan="11" class="vazio">Nenhum chamado na fila.</td></tr>';
+ return'<h2>Fila de atendimento</h2><div class="kpis">'+k+'</div><div class="card"><div class="wrap"><table><tr><th>Fila</th><th>ID</th><th>Prioridade</th><th>Empresa</th><th>Setor</th><th>Solicitante</th><th>Equipamento</th><th>Problema</th><th>Status</th><th>Aberto em</th><th></th></tr>'+r+'</table></div></div>';
+}
+function dropTxt(){return tipo==="Interno"?"📋 Cole o print da tela (Ctrl+V), arraste aqui ou clique para selecionar":"📷 Anexe uma foto do equipamento (arraste aqui ou clique para selecionar)"}
+function vNovo(u){
+ return'<h2>Abrir chamado</h2><div class="card"><form id="fNovo"><div class="grid"><div><label>Empresa</label><input name="empresa" value="'+esc(u.empresa)+'" readonly></div><div><label>Setor</label><input name="setor" value="'+esc(u.setor)+'" required></div><div><label>Quem está abrindo</label><input name="solicitante" value="'+esc(u.nome)+'" required></div><div><label>Equipamento com problema</label><select name="equipamento">'+opts(EQ)+'</select></div><div><label>Prioridade</label><select name="prioridade"><option>Média</option><option>Crítica</option><option>Alta</option><option>Baixa</option></select></div><div><label>Tipo de problema</label><div class="radios"><label><input type="radio" name="tipo" value="Interno" checked> Interno (sistema)</label><label><input type="radio" name="tipo" value="Externo"> Externo (físico)</label></div></div></div><label>Descrição do problema</label><textarea name="descricao" required></textarea><label>Anexo</label><div class="drop" id="drop" tabindex="0" data-a="pick"><span id="dtx">'+dropTxt()+'</span><div id="prev"></div></div><input type="file" id="file" accept="image/*" hidden>'+errBox()+'<div class="acoes"><button class="btn">Enviar chamado</button><button type="button" class="btn o" data-a="go" data-v="fila">Cancelar</button></div></form></div>';
+}
+function vModal(){
+ var c=tickets.find(function(x){return x.id===det}),u=me();if(!c||!u)return"";
+ var b=u.perfil==="tecnico"?["Aberto","Em atendimento","Resolvido"].map(function(s){return'<button class="btn s'+(c.status===s?"":" o")+'" data-a="st" data-id="'+c.id+'" data-st="'+s+'">'+s+'</button>'}).join(""):"";
+ return'<div class="mbg" data-a="x"><div class="modal"><h2>Chamado #'+c.id+' <span class="tag '+cls(c.prioridade)+'">'+c.prioridade+'</span></h2><p><b>Empresa:</b> '+esc(c.empresa)+' · <b>Setor:</b> '+esc(c.setor)+'</p><p><b>Aberto por:</b> '+esc(c.solicitante)+' em '+dt(c.criadoEm)+'</p><p><b>Equipamento:</b> '+esc(c.equipamento)+' · <b>Problema:</b> '+c.tipo+'</p><p><b>Status:</b> '+c.status+'</p><p>'+esc(c.descricao).replace(/\n/g,"<br>")+'</p>'+(c.anexo?'<img src="'+c.anexo+'" alt="Anexo do chamado">':"")+'<div class="acoes">'+b+'<button class="btn o s" data-a="x">Fechar</button></div></div></div>';
+}
+function vApp(u){
+ return'<header class="top">'+logo+'<div class="who"><span class="tag emp">🏢 '+esc(u.empresa)+'</span><span>'+esc(u.nome)+' ('+(u.perfil==="tecnico"?"Técnico":"Cliente")+')</span><button class="btn o s" data-a="out">Sair</button></div></header><nav class="sub"><button class="'+(view==="fila"?"on":"")+'" data-a="go" data-v="fila">Fila de atendimento</button><button class="'+(view==="novo"?"on":"")+'" data-a="go" data-v="novo">+ Novo chamado</button></nav><main>'+(view==="novo"?vNovo(u):vFila(u))+'</main>'+vModal();
+}
+function render(){
+ var u=me();
+ if(!u&&view!=="cadastro")view="login";
+ if(u&&(view==="login"||view==="cadastro"))view="fila";
+ app.innerHTML=u?vApp(u):vAuth();
+}
+
+function lerImg(file){return new Promise(function(ok,no){var fr=new FileReader();fr.onerror=no;fr.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){var k=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);ok(cv.toDataURL("image/jpeg",.75))};im.src=fr.result};fr.readAsDataURL(file)})}
+function setAtt(f){if(!f||f.type.indexOf("image/")!==0)return;lerImg(f).then(function(d){att=d;var p=document.getElementById("prev");if(p)p.innerHTML='<img src="'+att+'" alt="Pré-visualização">'}).catch(function(){alert("Não foi possível ler a imagem.")})}
+
+app.addEventListener("submit",function(e){
+ e.preventDefault();var f=e.target,d=new FormData(f),g=function(k){return String(d.get(k)||"").trim()};err="";
+ if(f.id==="fLog"){var u=users.find(function(x){return x.email===g("email").toLowerCase()&&x.senha===g("senha")});if(!u)err="E-mail ou senha inválidos.";else{sess=u.email;S.set("hd_session",sess)}}
+ else if(f.id==="fCad"){var em=g("email").toLowerCase();if(users.some(function(x){return x.email===em}))err="Este e-mail já está cadastrado.";else{users.push({nome:g("nome"),email:em,senha:g("senha"),empresa:g("empresa"),setor:g("setor"),perfil:g("perfil")});save();sess=em;S.set("hd_session",em)}}
+ else if(f.id==="fNovo"){
+  var me_=me();if(!me_)return;
+  if(!att){err=tipo==="Interno"?"Anexe o print da tela.":"Anexe uma imagem do equipamento.";render();var nf=document.getElementById("fNovo");d.forEach(function(v,k){var el=nf.querySelector('[name="'+k+'"]:not([type=radio])');if(el)el.value=v});nf.querySelector('input[name=tipo][value='+tipo+']').checked=true;return}
+  tickets.push({id:tickets.reduce(function(m,c){return Math.max(m,c.id)},0)+1,empresa:me_.empresa,setor:g("setor"),solicitante:g("solicitante"),equipamento:g("equipamento"),tipo:tipo,prioridade:g("prioridade"),descricao:g("descricao"),anexo:att,status:"Aberto",criadoEm:new Date().toISOString()});
+  save();att="";tipo="Interno";view="fila";
+ }
+ render();
+});
+app.addEventListener("click",function(e){
+ var t=e.target.closest("[data-a]");if(!t)return;var a=t.dataset.a,id=Number(t.dataset.id);
+ if(a==="v"){err="";view=t.dataset.v}
+ else if(a==="go"){err="";att="";tipo="Interno";view=t.dataset.v}
+ else if(a==="out"){sess=null;S.set("hd_session",null);view="login"}
+ else if(a==="ver")det=id;
+ else if(a==="x"){if(t.classList.contains("mbg")&&e.target!==t)return;det=null}
+ else if(a==="st"){var c=tickets.find(function(x){return x.id===id});if(c){c.status=t.dataset.st;save()}}
+ else if(a==="pick"){document.getElementById("file").click();return}
+ else return;
+ render();
+});
+app.addEventListener("change",function(e){var el=e.target;
+ if(el.id==="file")setAtt(el.files&&el.files[0]);
+ if(el.name==="tipo"){tipo=el.value;var x=document.getElementById("dtx");if(x)x.textContent=dropTxt()}
+});
+app.addEventListener("dragover",function(e){if(e.target.closest("#drop"))e.preventDefault()});
+app.addEventListener("drop",function(e){if(!e.target.closest("#drop"))return;e.preventDefault();setAtt(e.dataTransfer&&e.dataTransfer.files[0])});
+document.addEventListener("paste",function(e){if(view!=="novo")return;var it=Array.prototype.find.call((e.clipboardData&&e.clipboardData.items)||[],function(i){return i.type.indexOf("image/")===0});if(it){e.preventDefault();setAtt(it.getAsFile())}});
+render();
+</script>
+</body>
+</html>
